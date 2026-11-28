@@ -35,6 +35,10 @@
         <a routerLink="/admin">Painel Administrativo</a>
       }
 
+      @if (auth.usuarioLogado) {
+        <a routerLink="/pedidos">Meus pedidos</a>
+      }
+
       @if (auth.estaLogado()) {
         <a routerLink="/perfil">Minha conta</a>
         <a (click)="sair()">Sair</a>

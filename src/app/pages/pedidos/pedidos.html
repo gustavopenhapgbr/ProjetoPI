@@ -1,0 +1,112 @@
+@if (auth.usuarioLogado) {
+  <div class="pagina-central">
+    <div class="cabecalho-pagina">
+      <div>
+        <span class="auth-tag">F Company</span>
+        <h1>Meus pedidos</h1>
+      </div>
+      <span class="cabecalho-contagem">{{ pedidos.length }} {{ pedidos.length === 1 ? 'pedido realizado' : 'pedidos realizados' }}</span>
+    </div>
+
+    <div class="caixa">
+      <div class="caixa-topo">Resumo da conta</div>
+
+      <div class="metricas-grade">
+        <div class="metrica-item">
+          <span class="metrica-rotulo">Pedidos</span>
+          <strong class="metrica-valor">{{ pedidos.length }}</strong>
+        </div>
+
+        <div class="metrica-item">
+          <span class="metrica-rotulo">Peças compradas</span>
+          <strong class="metrica-valor">{{ totalPecas() }}</strong>
+        </div>
+
+        <div class="metrica-item">
+          <span class="metrica-rotulo">Total investido</span>
+          <strong class="metrica-valor metrica-roxa">{{ formatarPreco(totalGasto()) }}</strong>
+        </div>
+      </div>
+    </div>
+
+    <div class="caixa caixa-lista">
+      <div class="caixa-topo">Pedidos realizados ({{ pedidos.length }})</div>
+
+      @if (pedidos.length === 0) {
+        <div class="lista-vazia">
+          <p>Nenhum pedido encontrado</p>
+          <span>Você ainda não finalizou nenhuma compra na F Company.</span>
+          <a class="btn-padrao btn-voltar" routerLink="/">Explorar produtos</a>
+        </div>
+      } @else {
+        @for (pedido of pedidos; track pedido.id) {
+          <div class="pedido-bloco">
+            <div class="pedido-linha">
+              <div>
+                <div class="pedido-titulo">
+                  <span class="pedido-codigo">Pedido #{{ pedido.id }}</span>
+                  <span class="selo-roxo">Concluído</span>
+                  <span class="tag-cinza">{{ contarItens(pedido) }} {{ contarItens(pedido) === 1 ? 'peça' : 'peças' }}</span>
+                </div>
+                <div class="pedido-meta">
+                  <span class="pedido-total">{{ formatarPreco(pedido.total) }}</span>
+                  <span>·</span>
+                  <span>{{ formatarData(pedido.data) }}</span>
+                </div>
+              </div>
+
+              <button
+                type="button"
+                class="btn-padrao btn-mini"
+                [class.ativo]="estaAberto(pedido.id)"
+                (click)="alternarPedido(pedido.id)">
+                {{ estaAberto(pedido.id) ? 'Ocultar' : 'Ver itens' }}
+              </button>
+            </div>
+
+            @if (estaAberto(pedido.id)) {
+              <div class="pedido-itens">
+                @for (item of pedido.itens; track $index) {
+                  <div class="item-linha">
+                    <div class="item-foto">
+                      <img [src]="item.produto.imagem" [alt]="item.produto.nome">
+                    </div>
+
+                    <div class="item-info">
+                      <div class="item-categoria">{{ item.produto.categoria }}</div>
+                      <div class="item-nome">{{ item.produto.nome }}</div>
+                      <div class="item-detalhes">
+                        <span class="tag-cinza">Tam. {{ item.tamanho }}</span>
+                        <span class="item-qtd">Qtd: {{ item.quantidade }}</span>
+                        <span class="item-unitario">Unitário: {{ formatarPreco(item.produto.preco) }}</span>
+                      </div>
+                    </div>
+
+                    <div class="item-subtotal">{{ formatarPreco(subtotalItem(item)) }}</div>
+                  </div>
+                }
+
+                <div class="pedido-rodape">
+                  <span>Frete: <span class="selo-roxo">Grátis</span></span>
+                  <span>Total do pedido: <strong>{{ formatarPreco(pedido.total) }}</strong></span>
+                </div>
+              </div>
+            }
+          </div>
+        }
+      }
+    </div>
+  </div>
+} @else {
+  <div class="mensagem-vazia">
+    @if (auth.adminLogado) {
+      <p>Área de clientes</p>
+      <span>Administradores não possuem histórico de pedidos.</span>
+      <a class="btn-padrao btn-voltar" routerLink="/admin">Ir para o painel</a>
+    } @else {
+      <p>Acesso necessário</p>
+      <span>Você precisa estar logado como cliente para visualizar seus pedidos.</span>
+      <a class="btn-padrao btn-voltar" routerLink="/login">Fazer login</a>
+    }
+  </div>
+}

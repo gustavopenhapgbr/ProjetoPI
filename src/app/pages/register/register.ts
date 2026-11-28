@@ -25,6 +25,10 @@ export class Register {
   }
 
   cadastrar() {
+    if (this.botaoDesabilitado) {
+      return;
+    }
+
     if (this.email.trim() === '') {
       alert('Digite seu e-mail.');
     } else if (!this.auth.validarEmail(this.email)) {

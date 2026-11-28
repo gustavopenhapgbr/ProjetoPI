@@ -1,0 +1,241 @@
+.metricas-grade {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+}
+
+.metrica-item {
+    padding: 18px 16px;
+    border-right: 1px solid #E5E5E5;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.metrica-item:last-child {
+    border-right: none;
+}
+
+.metrica-rotulo {
+    font-size: 10px;
+    font-weight: bold;
+    text-transform: uppercase;
+    color: #B2B2B2;
+}
+
+.metrica-valor {
+    font-size: 18px;
+    font-weight: bold;
+    color: #000000;
+}
+
+.metrica-roxa {
+    color: #63338a;
+}
+
+.caixa-lista {
+    margin-top: 24px;
+}
+
+.lista-vazia {
+    padding: 40px 16px;
+    text-align: center;
+}
+
+.lista-vazia p {
+    font-size: 14px;
+    font-weight: bold;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+}
+
+.lista-vazia span {
+    display: block;
+    font-size: 12px;
+    color: #B2B2B2;
+    margin-bottom: 16px;
+}
+
+.pedido-bloco {
+    border-bottom: 1px solid #000000;
+}
+
+.pedido-bloco:last-child {
+    border-bottom: none;
+}
+
+.pedido-linha {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    padding: 14px 16px;
+}
+
+.pedido-titulo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 6px;
+}
+
+.pedido-codigo {
+    font-size: 13px;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+.pedido-meta {
+    display: flex;
+    gap: 8px;
+    font-size: 11px;
+    color: #B2B2B2;
+}
+
+.pedido-total,
+.item-subtotal {
+    color: #000000;
+    font-weight: bold;
+}
+
+.btn-mini {
+    min-height: 30px;
+    padding: 6px 12px;
+    font-size: 11px;
+    font-weight: bold;
+    text-transform: uppercase;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+.pedido-itens {
+    border-top: 1px solid #000000;
+    background-color: #FFFFFF;
+}
+
+.item-linha {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 16px;
+    border-bottom: 1px solid #E5E5E5;
+}
+
+.item-foto {
+    width: 84px;
+    height: 104px;
+    border: 1px solid #000000;
+    background-color: #E5E5E5;
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+.item-foto img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.3s ease;
+}
+
+.item-linha:hover .item-foto img {
+    transform: scale(1.05);
+}
+
+.item-info {
+    flex: 1;
+}
+
+.item-categoria {
+    font-size: 10px;
+    font-weight: bold;
+    color: #63338a;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+}
+
+.item-nome {
+    font-size: 13px;
+    font-weight: bold;
+    color: #000000;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+}
+
+.item-detalhes {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    font-size: 11px;
+    color: #B2B2B2;
+}
+
+.item-qtd {
+    color: #000000;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+.item-subtotal {
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+.pedido-rodape {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 16px;
+    background-color: #E5E5E5;
+    font-size: 11px;
+    text-transform: uppercase;
+}
+
+@media (max-width: 768px) {
+    .metricas-grade {
+        grid-template-columns: 1fr;
+    }
+
+    .metrica-item {
+        border-right: none;
+        border-bottom: 1px solid #E5E5E5;
+        padding: 14px 16px;
+    }
+
+    .metrica-item:last-child {
+        border-bottom: none;
+    }
+
+    .pedido-linha,
+    .pedido-rodape {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+        padding: 12px;
+    }
+
+    .pedido-linha .btn-mini {
+        width: 100%;
+    }
+}
+
+@media (max-width: 600px) {
+    .item-linha {
+        flex-wrap: wrap;
+        gap: 12px;
+        padding: 12px;
+    }
+
+    .item-foto {
+        width: 68px;
+        height: 84px;
+    }
+
+    .item-subtotal {
+        width: 100%;
+        padding-top: 8px;
+        border-top: 1px solid #E5E5E5;
+        text-align: right;
+    }
+}

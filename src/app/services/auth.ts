@@ -9,12 +9,33 @@ import { Observable } from 'rxjs';
 })
 export class AuthService {
   private API = 'http://localhost:3000/usuarios';
+  private chaveSessao = 'sessaoFCompany';
 
   emailAdmin: string = '';
 
   usuarioLogado: Usuario | null = null;
   adminLogado: boolean = false;
-  constructor(private http: HttpClient, private carrinhoService: CarrinhoService) { }
+
+  constructor(private http: HttpClient, private carrinhoService: CarrinhoService) {
+    this.carregarSessao();
+  }
+
+  private carregarSessao() {
+    const salvo = localStorage.getItem(this.chaveSessao);
+    if (!salvo) return;
+
+    try {
+      const usuario: Usuario = JSON.parse(salvo);
+      if (usuario.admin) {
+        this.adminLogado = true;
+        this.emailAdmin = usuario.email;
+      } else {
+        this.usuarioLogado = usuario;
+      }
+    } catch {
+      localStorage.removeItem(this.chaveSessao);
+    }
+  }
 
   listar(): Observable<Usuario[]> {
     return this.http.get<Usuario[]>(this.API);
@@ -38,11 +59,16 @@ export class AuthService {
 
   registrarLogin(usuario: Usuario) {
     this.usuarioLogado = usuario;
+    this.adminLogado = false;
+    this.emailAdmin = '';
+    localStorage.setItem(this.chaveSessao, JSON.stringify(usuario));
   }
 
   loginAdmin(usuario: Usuario) {
+    this.usuarioLogado = null;
     this.adminLogado = true;
     this.emailAdmin = usuario.email;
+    localStorage.setItem(this.chaveSessao, JSON.stringify(usuario));
   }
 
   estaLogado(): boolean {
@@ -65,6 +91,7 @@ export class AuthService {
     this.usuarioLogado = null;
     this.adminLogado = false;
     this.emailAdmin = '';
+    localStorage.removeItem(this.chaveSessao);
     this.carrinhoService.limpar();
   }
 

@@ -24,6 +24,10 @@ export class Login {
   }
 
   entrar() {
+    if (this.botaoDesabilitado) {
+      return;
+    }
+
     this.auth.listar().subscribe({
       next: (usuarios) => {
         let emailExiste = false;

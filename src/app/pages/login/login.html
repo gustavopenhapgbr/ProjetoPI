@@ -12,7 +12,7 @@
       </div>
     </div>
 
-    <form class="auth-form-lado">
+    <form class="auth-form-lado" (ngSubmit)="entrar()">
       <span class="auth-tag">Acesso à conta</span>
       <h1>Entrar</h1>
       <p class="auth-subtitulo">Entre com sua conta para continuar comprando.</p>
@@ -45,10 +45,9 @@
       </div>
 
       <button
-        type="button"
+        type="submit"
         class="btn-padrao auth-btn"
-        [disabled]="botaoDesabilitado"
-        (click)="entrar()">
+        [disabled]="botaoDesabilitado">
         Entrar
       </button>
 

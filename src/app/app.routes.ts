@@ -9,6 +9,7 @@ import { PaginaProduto } from './pages/produto/produto';
 import { Pesquisa } from './pages/pesquisa/pesquisa';
 import { Admin } from './pages/admin/admin';
 import { Carrinho } from './pages/carrinho/carrinho';
+import { Pedidos } from './pages/pedidos/pedidos';
 
 
 export const routes: Routes = [
@@ -17,12 +18,13 @@ export const routes: Routes = [
     { path: 'register', component: Register, title: 'Criar conta' },
     { path: 'forgot-password', component: ForgotPassword, title: 'Esqueci a senha' },
     { path: 'perfil', component: User, title: 'Meu perfil' },
+    { path: 'pedidos', component: Pedidos, title: 'Meus pedidos' },
     { path: 'camisetas', component: Catalogo, title: 'Camisetas' },
     { path: 'calcas', component: Catalogo, title: 'Calças' },
     { path: 'shorts', component: Catalogo, title: 'Shorts' },
     { path: 'conjuntos', component: Catalogo, title: 'Conjuntos' },
     { path: 'acessorios', component: Catalogo, title: 'Acessórios' },
-    { path: 'produto', component: PaginaProduto, title: 'Produto'},
+    { path: 'produto/:id', component: PaginaProduto, title: 'Produto' },
     { path: 'pesquisa', component:Pesquisa, title: 'Pesquisa' },
     { path: 'admin', component: Admin, title: 'Painel Administrativo' },
     {path: 'admin-produto-editar/:id', component: Admin, title: 'Editar produto' },

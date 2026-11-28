@@ -3,7 +3,7 @@
   <div class="luz-roxa luz-2"></div>
 
   <div class="auth-split">
-    <form class="auth-form-lado">
+    <form class="auth-form-lado" (ngSubmit)="cadastrar()">
       <span class="auth-tag">Nova conta</span>
       <h1>Criar conta</h1>
       <p class="auth-subtitulo">Cadastre-se para começar a comprar na F Company.</p>
@@ -45,10 +45,9 @@
       </div>
 
       <button
-        type="button"
+        type="submit"
         class="btn-padrao auth-btn"
-        [disabled]="botaoDesabilitado"
-        (click)="cadastrar()">
+        [disabled]="botaoDesabilitado">
         Cadastrar
       </button>
 

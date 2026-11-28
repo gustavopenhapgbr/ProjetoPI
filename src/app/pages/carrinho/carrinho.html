@@ -94,8 +94,14 @@
   </div>
 } @else {
   <div class="mensagem-vazia">
-    <p>Acesso necessário</p>
-    <span>Você precisa estar logado como cliente para ver o carrinho.</span>
-    <a class="btn-padrao btn-voltar" routerLink="/login">Fazer login</a>
+    @if (auth.adminLogado) {
+      <p>Área de clientes</p>
+      <span>Administradores não possuem carrinho de compras.</span>
+      <a class="btn-padrao btn-voltar" routerLink="/admin">Ir para o painel</a>
+    } @else {
+      <p>Acesso necessário</p>
+      <span>Você precisa estar logado como cliente para ver o carrinho.</span>
+      <a class="btn-padrao btn-voltar" routerLink="/login">Fazer login</a>
+    }
   </div>
 }

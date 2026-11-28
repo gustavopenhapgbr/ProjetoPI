@@ -198,7 +198,12 @@
 } @else {
   <div class="mensagem-vazia">
     <p>Área restrita</p>
-    <span>Você precisa estar logado como administrador para acessar este painel.</span>
-    <a class="btn-padrao btn-voltar" routerLink="/login">Fazer login</a>
+    @if (auth.usuarioLogado) {
+      <span>Apenas administradores podem acessar este painel.</span>
+      <a class="btn-padrao btn-voltar" routerLink="/">Voltar à loja</a>
+    } @else {
+      <span>Você precisa estar logado como administrador para acessar este painel.</span>
+      <a class="btn-padrao btn-voltar" routerLink="/login">Fazer login</a>
+    }
   </div>
 }

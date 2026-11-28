@@ -11,8 +11,8 @@ export class PedidoService {
 
   constructor(private http: HttpClient) {}
 
-  listar(): Observable<Pedido[]> {
-    return this.http.get<Pedido[]>(this.API);
+  listarPorUsuario(usuarioId: string): Observable<Pedido[]> {
+    return this.http.get<Pedido[]>(`${this.API}?usuarioId=${usuarioId}`);
   }
 
   incluir(pedido: Pedido): Observable<Pedido> {
